@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Balanced Player: Parent's Gaming Guide</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import for modern look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB; /* Off-White */
+            color: #1A1A1A;
+        }
+
+        .text-accent {
+            color: #7C3AED; /* Tailwind Violet-600 */
+        }
+        
+        /* Dynamic button style */
+        .dynamic-button {
+            transition: all 0.25s ease-in-out;
+            background-color: #EDE9FE; /* Violet-100 */
+            border: 2px solid #C4B5FD; /* Violet-300 */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: #4C1D95; /* Violet-800 */
+        }
+        .dynamic-button:hover {
+            transform: scale(1.02);
+            background-color: #7C3AED; /* Violet-600 Hover Effect */
+            border-color: #A78BFA;
+            color: #FFFFFF;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
+        }
+        .dynamic-button:active {
+            transform: scale(0.98);
+        }
+
+        /* --- New Video Card Styles --- */
+        .video-card {
+            display: block;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.2);
+        }
+        
+        /* New Container for 16:9 Video Look */
+        .video-thumbnail-container {
+            position: relative;
+            width: 100%;
+            /* 16:9 Aspect Ratio (9/16 * 100) */
+            height: 0; 
+            padding-bottom: 56.25%; 
+            background-color: #1F2937; /* Dark background for video frame */
+            overflow: hidden;
+        }
+
+        /* New style for the text labels, positioned slightly above the center (play button) */
+        .video-text-label {
+            position: absolute;
+            top: 35%; /* Moves it closer to the top, above the center */
+            left: 50%; 
+            transform: translate(-50%, -50%); /* Centers the element horizontally and vertically relative to the 35% mark */
+            z-index: 10;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex; /* Still uses flex to center the play icon */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.4); /* Dark translucent overlay */
+            transition: background-color 0.3s ease;
+        }
+
+        .video-card:hover .video-overlay {
+            background-color: rgba(0, 0, 0, 0.2); /* Lighter on hover */
+        }
+        
+        .video-card-play-btn {
+            color: white;
+            font-size: 3rem;
+            opacity: 0.9;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .video-card:hover .video-card-play-btn {
+            transform: scale(1.1);
+            opacity: 1;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        /* REMOVED .video-time CSS */
+        
+        /* Tab Styles */
+        .tab-btn {
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            color: #6B7280; 
+        }
+        .tab-btn.active {
+            color: #7C3AED; /* Violet-600 Accent for Active Tab */
+            border-bottom-color: #7C3AED;
+        }
+        .tab-btn:hover:not(.active) {
+            color: #374151; 
+            border-bottom-color: #D1D5DB;
+        }
+        
+        /* Tab Content Animation */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Scroll Transition Styles --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 2. Pulse/Glow Effect for Action Plan Boxes */
+        .action-box-pulse {
+            transition: all 0.3s ease;
+        }
+        .action-box-pulse:hover {
+            border-color: #7C3AED; /* Changes border to active violet */
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.2); /* Soft violet glow */
+            transform: scale(1.02); /* Slight expansion */
+            background-color: #ffffff; /* Whitens the background slightly */
+        }
+
+        /* --- NEW CASCADING LINE ANIMATIONS (Header) --- */
+        @keyframes cascading-line {
+            0% { transform: translateY(-100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* New Keyframe for color flow/shimmer */
+        @keyframes color-flow {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .swoop-line {
+            position: absolute; 
+            width: 150px; 
+            height: 6px; /* Slightly increased height for better visibility of gradient */
+            border-radius: 3px;
+            /* Two animations: 1. Initial drop, 2. Continuous color flow */
+            animation: 
+                cascading-line 1.0s ease-out forwards, 
+                color-flow 4s linear infinite; /* Slower flow speed */
+            background-size: 200% 100%; /* Make background wider than element */
+            background-color: transparent; /* Ensure gradient is visible */
+        }
+        
+        /* Define colors using linear-gradient for the flow effect */
+        .line-purple { 
+            /* Gradient for the flowing color: Purple > White shimmer > Purple */
+            background-image: linear-gradient(90deg, #7C3AED 0%, #A78BFA 30%, #FFFFFF 50%, #A78BFA 70%, #7C3AED 100%);
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.8);
+        }
+        .line-white { 
+            /* Gradient for the flowing color: White > Purple shimmer > White */
+            background-image: linear-gradient(90deg, #FFFFFF 0%, #C4B5FD 30%, #7C3AED 50%, #C4B5FD 70%, #FFFFFF 100%);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        .line-delay-1 { animation-delay: 0.1s; }
+        .line-delay-2 { animation-delay: 0.2s; }
+        .line-delay-3 { animation-delay: 0.3s; }
+        .line-delay-4 { animation-delay: 0.4s; }
+        .line-delay-5 { animation-delay: 0.5s; }
+        header { position: relative; overflow: hidden; }
+
+
+        /* --- CAROUSEL STYLES (3D Shuffle) --- */
+        .carousel-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 350px; /* Space for the 3D translation */
+            perspective: 1000px;
+        }
+
+        .rule-slide {
+            position: absolute;
+            width: 90%; 
+            max-width: 550px;
+            min-height: 150px;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Smooth, slightly bouncy transition */
+            cursor: pointer;
+            user-select: none;
+            transform-style: preserve-3d; /* Required for 3D transformations */
+        }
+
+        /* Front Card (Active) Style */
+        .rule-slide.front-card {
+            z-index: 100;
+            transform: translateZ(0) scale(1);
+            opacity: 1;
+            filter: none;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 0 4px #7C3AED; /* Strong shadow and accent border effect */
+            border-color: #7C3AED;
+        }
+
+        /* Rear Card Styles (Behind and Grayed Out) */
+        .rule-slide.rear-card {
+            z-index: 50;
+            opacity: 0.5;
+            background-color: #F3F4F6; /* Slight gray background for rear cards */
+            border-color: #D1D5DB;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            filter: grayscale(80%); /* Makes them look grayed out */
+        }
+
+        .rule-slide.left-rear {
+            transform: translateX(-80%) scale(0.7) translateZ(-100px);
+            pointer-events: none; /* Disable click on rear cards */
+        }
+
+        .rule-slide.right-rear {
+            transform: translateX(80%) scale(0.7) translateZ(-100px);
+            pointer-events: none; /* Disable click on rear cards */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Hero Section -->
+    <header class="bg-violet-100 border-b border-violet-400/50">
+        
+        <!-- Cascading Lines (Left) - Alternating colors -->
+        <div class="swoop-line line-purple line-delay-1 hidden md:block" style="top: 20px; left: 20px;"></div>
+        <div class="swoop-line line-white line-delay-2 hidden md:block" style="top: 35px; left: 30px; width: 130px;"></div>
+        <div class="swoop-line line-purple line-delay-3 hidden md:block" style="top: 50px; left: 40px; width: 110px;"></div>
+        <div class="swoop-line line-white line-delay-4 hidden md:block" style="top: 65px; left: 50px; width: 90px;"></div>
+        <div class="swoop-line line-purple line-delay-5 hidden md:block" style="top: 80px; left: 60px; width: 70px;"></div>
+
+        <!-- Cascading Lines (Right) - Alternating colors -->
+        <div class="swoop-line line-white line-delay-1 hidden md:block" style="top: 20px; right: 20px;"></div>
+        <div class="swoop-line line-purple line-delay-2 hidden md:block" style="top: 35px; right: 30px; width: 130px;"></div>
+        <div class="swoop-line line-white line-delay-3 hidden md:block" style="top: 50px; right: 40px; width: 110px;"></div>
+        <div class="swoop-line line-purple line-delay-4 hidden md:block" style="top: 65px; right: 50px; width: 90px;"></div>
+        <div class="swoop-line line-white line-delay-5 hidden md:block" style="top: 80px; right: 60px; width: 70px;"></div>
+
+        <div class="container mx-auto px-4 py-16 md:py-24 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                <span class="text-accent">Parent's Guide:</span> Healthy Gaming Habits
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto">
+                Practical, research-backed strategies to monitor, manage, and promote positive cognitive and social development through structured video game engagement.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Flow -->
+    <main class="py-16 md:py-24">
+
+        <!-- Introduction -->
+        <section id="thesis" class="fade-in-section mb-20 md:mb-32 bg-white py-12 shadow-2xl rounded-xl mx-4 lg:mx-auto max-w-6xl">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-4xl font-extrabold mb-6 text-accent border-b border-violet-400 pb-3">Understanding the Challenges and Benefits</h2>
+                <p class="text-xl leading-relaxed text-gray-700">
+                    It's natural to worry when gaming dominates your child's time. Studies indicate that excessive, unsupervised gaming can lead to <strong>mood shifts, reduced sleep</strong>, and <strong>academic decline.</strong> However, with clear boundaries, gaming can be a powerful tool for developing problem-solving skills and teamwork. This guide breaks down the core areas you need to observe and control to ensure a positive, balanced experience.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Parental Monitoring Modules -->
+        <section id="behavioral-focus" class="fade-in-section container mx-auto px-4 max-w-6xl mb-20 md:mb-32">
+            <h2 class="text-4xl font-bold mb-10 text-gray-800 text-center">Four Essential Parental Monitoring Modules</h2>
+            
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap justify-center border-b border-gray-300 mb-8">
+                <button onclick="openTab('executive')" class="tab-btn active text-lg md:text-xl font-bold px-6 py-4 mx-2">1. Time Budgeting</button>
+                <button onclick="openTab('emotional')" class="tab-btn text-lg md:text-xl font-bold px-6 py-4 mx-2">2. Mood & Frustration</button>
+                <button onclick="openTab('social')" class="tab-btn text-lg md:text-xl font-bold px-6 py-4 mx-2">3. Online Safety</button>
+                <button onclick="openTab('academic')" class="tab-btn text-lg md:text-xl font-bold px-6 py-4 mx-2">4. Gaming as Privilege</button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl border border-violet-200 min-h-[450px]">
+                
+                <!-- Module 1: Time Budgeting -->
+                <div id="executive" class="tab-content active">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-gray-900 mb-4">Module 1: Establishing a Gaming Time Budget</h3>
+                            <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                                Control over time is the most critical intervention. The goal is to move from <strong>unlimited access</strong> to defined, predictable blocks. This stabilizes your child's schedule and reduces conflict.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-stopwatch"></i></span>
+                                    <span class="text-gray-700"><strong>Define Limits:</strong> Determine the total weekly hours (e.g., 10 hours) and maximum session length (e.g., 90 minutes). Write it down and post it clearly.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-bed"></i></span>
+                                    <span class="text-gray-700"><strong>Protect Sleep:</strong> Enforce a strict, non-negotiable "device off" time, typically 90 minutes before bedtime, as screen use interferes with melatonin production.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-violet-50 p-6 rounded-xl border border-violet-300 action-box-pulse cursor-pointer">
+                            <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-sm flex items-center justify-between">
+                                Action Plan: Use Technology <i class="fas fa-arrow-right"></i>
+                            </h4>
+                            <p class="text-gray-800">
+                                <strong>Tool Focus:</strong> Use the parental control features built into your gaming console (Xbox Family Settings, PlayStation Safety, or PC/Mobile settings) to enforce time limits automatically. 
+                                <br><br>
+                                <strong>Post-Session Rule:</strong> Require a 15-minute screen-free activity (like a quick chore or stretching) after every gaming session to help their brain transition back to non-gaming tasks.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: Mood & Frustration -->
+                <div id="emotional" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-gray-900 mb-4">Module 2: Monitoring Mood and Frustration</h3>
+                            <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                                Gaming can test emotional resilience. If your child's frustration spills out into real-world anger, or if their general mood declines on heavy gaming days, intervention is necessary.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-frown-open"></i></span>
+                                    <span class="text-gray-700"><strong>Identify Triggers:</strong> Watch for signs like yelling, desk slamming, or sustained sulking. These are signals that the session is no longer fun or productive.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-hand-paper"></i></span>
+                                    <span class="text-gray-700"><strong>Use the "Stop Signal":</strong> Implement a pre-agreed-upon rule: if frustration reaches a specific, visible point (e.g., two competitive losses), the game must stop immediately.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-violet-50 p-6 rounded-xl border border-violet-300 action-box-pulse cursor-pointer">
+                            <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-sm flex items-center justify-between">
+                                Action Plan: Check-in Strategy <i class="fas fa-arrow-right"></i>
+                            </h4>
+                            <p class="text-gray-800">
+                                <strong>Check-in!:</strong> Instead of "How was your game?", try "How did you manage that last tough loss?" or "I noticed you seemed angry; what strategies did you use to cool down?" Focus on the process of emotion management, not the game itself. 
+                                <br><br>
+                                <strong>Temporary Ban:</strong> If the mood issue is severe, use a temporary 24-hour ban to reinforce that poor emotional control has consequences outside the game.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3: Online Safety -->
+                <div id="social" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-gray-900 mb-4">Module 3: Vetting Online Interactions and Safety</h3>
+                            <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                                Online games are social spaces, which can be positive (teamwork) or negative (toxicity, grooming). Your involvement ensures they are only exposed to vetted, healthy communities.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-users"></i></span>
+                                    <span class="text-gray-700"><strong>Who are they playing with?</strong> Strongly encourage playing with known school friends over strangers. If playing with strangers, teach them never to share personal information.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-comments-slash"></i></span>
+                                    <span class="text-gray-700"><strong>Review Chat Logs:</strong> Many platforms allow parents to view chat logs. Periodically review these logs to check for instances of cyberbullying, inappropriate language, or peer pressure.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-violet-50 p-6 rounded-xl border border-violet-300 action-box-pulse cursor-pointer">
+                            <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-sm flex items-center justify-between">
+                                Action Plan: Transparency <i class="fas fa-arrow-right"></i>
+                            </h4>
+                            <p class="text-gray-800">
+                                <strong>Mutual Rules:</strong> Establish a rule that all online friends must be "introduced" (or at least known by name) to you. Explain that access to the game is contingent on an open communication policy regarding their online interactions.
+                                <br><br>
+                                <strong>Muting/Blocking:</strong> Ensure your child knows how to immediately mute or block any player who makes them feel uncomfortable, and that doing so is a sign of strength, not weakness.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4: Gaming as Privilege -->
+                <div id="academic" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-gray-900 mb-4">Module 4: Gaming as a Privilege, Not a Right</h3>
+                            <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                                The most powerful monitoring tool is contingency: positioning gaming as a high-value reward earned after all necessary responsibilities are completed. This reinforces productive habits.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-book-open"></i></span>
+                                    <span class="text-gray-700"><strong>Homework First:</strong> Gaming access should be strictly restricted until all homework, chores, and essential tasks (like exercise or reading) are verified as complete.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-accent mr-3 mt-1 text-2xl"><i class="fas fa-chart-line"></i></span>
+                                    <span class="text-gray-700"><strong>Preventing Decline:</strong> Poor grades or missed assignments should result in an immediate, temporary reduction or suspension of gaming access. This clearly links school performance to leisure time.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-violet-50 p-6 rounded-xl border border-violet-300 action-box-pulse cursor-pointer">
+                            <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-sm flex items-center justify-between">
+                                Action Plan: The Checklist <i class="fas fa-arrow-right"></i>
+                            </h4>
+                            <p class="text-gray-800">
+                                <strong>Visual Aid:</strong> Create a physical or digital checklist of daily tasks (Homework, Chores, Exercise, Read). Only after all items are checked can the gaming time budget clock begin. 
+                                <br><br>
+                                <strong>Communicate Value:</strong> Explain clearly: "We aren't taking the game away; we are prioritizing responsibilities. When your responsibilities are complete, the fun can begin."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Strategic Parental Guidelines (NOW A SLIDER) -->
+        <section id="monitoring" class="fade-in-section bg-violet-600 p-8 md:p-16 text-white">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <h2 class="text-4xl font-extrabold mb-6 text-white text-center">Three Non-Negotiable Rules for All Parents</h2>
+                <p class="text-xl text-violet-100 text-center mb-10 max-w-4xl mx-auto font-semibold">
+                    Click the arrows or the front card to shuffle through these core rules.
+                </p>
+
+                <!-- START SLIDER CONTAINER -->
+                <div id="rule-slider" class="relative"> 
+                    
+                    <!-- Rules Wrapper (Fixed height for the 3D-like effect) -->
+                    <div class="carousel-wrapper"> 
+                        
+                        <!-- Rule 1: Device Shutdown Time -->
+                        <div class="rule-slide" data-rule-index="0">
+                            <h3 class="text-3xl font-extrabold mb-3 text-violet-800">1. Device Shutdown Time</h3>
+                            <p class="text-gray-700 text-lg">
+                                Set an absolute time (e.g., 9:00 PM) when all devices connected to the internet must be turned off and left outside the bedroom. Non-compliance results in an immediate suspension of privileges.
+                            </p>
+                        </div>
+
+                        <!-- Rule 2: Financial Risk -->
+                        <div class="rule-slide" data-rule-index="1">
+                            <h3 class="text-3xl font-extrabold mb-3 text-violet-800">2. No Blind Microtransactions</h3>
+                            <p class="text-gray-700 text-lg">
+                                <strong>Loot boxes</strong> and similar randomized purchases are associated with high gambling risk. Disable all payment options on consoles and PC platforms. Purchases must be earned or explicitly approved by a parent.
+                            </p>
+                        </div>
+
+                        <!-- Rule 3: Content Vetting and Age Ratings (UPDATED) -->
+                        <div class="rule-slide" data-rule-index="2">
+                            <h3 class="text-3xl font-extrabold mb-3 text-violet-800">3. Strict Adherence to Age Ratings</h3>
+                            <p class="text-gray-700 text-lg">
+                                Use the Entertainment Software Rating Board (ESRB) or PEGI ratings as a non-negotiable guide. These ratings assess content risks (violence, language, thematic elements) and are essential for protecting your child from age-inappropriate material. Review the specific content descriptors, not just the age number.
+                            </p>
+                        </div>
+
+                    </div> <!-- END Rules Wrapper -->
+                    
+                    <!-- Navigation Buttons -->
+                    <button id="prev-rule" class="absolute top-1/2 left-0 transform -translate-y-1/2 p-3 rounded-full bg-violet-700 hover:bg-violet-800 transition text-white shadow-lg ml-2 sm:ml-4 z-50" aria-label="Previous Rule">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-rule" class="absolute top-1/2 right-0 transform -translate-y-1/2 p-3 rounded-full bg-violet-700 hover:bg-violet-800 transition text-white shadow-lg mr-2 sm:mr-4 z-50" aria-label="Next Rule">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                    <!-- Indicators (Dots for navigation) -->
+                    <div id="rule-indicators" class="flex justify-center mt-6 space-x-3">
+                        <span class="rule-dot w-3 h-3 bg-violet-400 rounded-full cursor-pointer transition-all duration-300 hover:bg-white" onclick="currentRule = 0; showRule(currentRule)"></span>
+                        <span class="rule-dot w-3 h-3 bg-violet-400 rounded-full cursor-pointer transition-all duration-300 hover:bg-white" onclick="currentRule = 1; showRule(currentRule)"></span>
+                        <span class="rule-dot w-3 h-3 bg-violet-400 rounded-full cursor-pointer transition-all duration-300 hover:bg-white" onclick="currentRule = 2; showRule(currentRule)"></span>
+                    </div>
+
+                </div> <!-- END SLIDER CONTAINER -->
+            </div>
+        </section>
+
+        <!-- External Resources for Parents (UPDATED WITH YOUTUBE LINKS) -->
+        <section id="resources" class="fade-in-section mt-20 md:mt-32 text-center container mx-auto px-4 max-w-5xl">
+            <h2 class="text-4xl font-bold mb-8 text-accent">Further Parental Resources</h2>
+            <p class="text-xl text-gray-600 mb-12">
+                Consult these trusted organizations for specific device tutorials and mental health support, including video guides below.
+            </p>
+
+            <!-- Video Resources Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                
+                <!-- Video Link 1: Parental Controls Tutorial -->
+                <a href="https://www.youtube.com/results?search_query=setting+up+console+parental+controls" target="_blank" class="video-card">
+                    <div class="video-thumbnail-container">
+                        <!-- Play Button Overlay -->
+                        <div class="video-overlay">
+                            <i class="fas fa-play-circle video-card-play-btn"></i>
+                        </div>
+                        <!-- Removed Time Indicator: <span class="video-time">5:12</span> -->
+                    </div>
+                    <div class="p-4">
+                        <p class="text-violet-600 text-sm font-semibold mb-1">YOUTUBE TUTORIAL</p>
+                        <h3 class="text-xl font-bold text-gray-900">Step-by-Step: Setting Up Console Parental Controls</h3>
+                        <p class="text-gray-600 text-sm mt-1">Video guide for PS5, Xbox Series X, and Nintendo Switch.</p>
+                    </div>
+                </a>
+
+                <!-- Video Link 2: ESRB/PEGI Explanation -->
+                <a href="https://www.youtube.com/results?search_query=understanding+video+game+age+ratings+for+parents" target="_blank" class="video-card">
+                    <div class="video-thumbnail-container">
+                        <!-- Play Button Overlay -->
+                        <div class="video-overlay">
+                            <i class="fas fa-play-circle video-card-play-btn"></i>
+                        </div>
+                        <!-- Removed Time Indicator: <span class="video-time">3:45</span> -->
+                    </div>
+                    <div class="p-4">
+                        <p class="text-violet-600 text-sm font-semibold mb-1">YOUTUBE GUIDE</p>
+                        <h3 class="text-xl font-bold text-gray-900">Decoding Age Ratings (ESRB & PEGI) for Parents</h3>
+                        <p class="text-gray-600 text-sm mt-1">Learn how to read and use the content descriptors effectively.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Standard Link Buttons Section -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="https://www.esrb.org/tools-for-parents/" target="_blank" class="dynamic-button text-center px-4 py-4 rounded-xl font-semibold text-sm">
+                    ESRB Parental Tools
+                </a>
+                <a href="https://www.who.int/news-room/questions-and-answers/item/gaming-disorder" target="_blank" class="dynamic-button text-center px-4 py-4 rounded-xl font-semibold text-sm">
+                    Mental Health Support (WHO)
+                </a>
+                <a href="https://www.commonsensemedia.org/game-reviews" target="_blank" class="dynamic-button text-center px-4 py-4 rounded-xl font-semibold text-sm">
+                    Common Sense Media Reviews
+                </a>
+                <a href="https://www.commonsensemedia.org/articles/how-to-set-parental-controls-and-limits-on-video-games" target="_blank" class="dynamic-button text-center px-4 py-4 rounded-xl font-semibold text-sm">
+                    Setting Boundaries (Controls)
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-violet-100 mt-20 py-8 border-t border-violet-400/20">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">
+                &copy; 2025 Parent's Guide to Healthy Gaming. | Designed for actionable support.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Simple Script for Tab and Scroll Functionality -->
+    <script>
+        // Load Font Awesome icons for the Play Button, Tabs, etc.
+        const faScript = document.createElement('script');
+        faScript.src = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js";
+        document.head.appendChild(faScript);
+
+        function openTab(tabName) {
+            var contents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+            var buttons = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            var clickedBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(tabName));
+            if(clickedBtn) clickedBtn.classList.add("active");
+        }
+        
+        // Initialize the first tab as active when the script runs
+        document.addEventListener('DOMContentLoaded', () => {
+            openTab('executive');
+        });
+
+        const faders = document.querySelectorAll(".fade-in-section");
+
+        const appearOptions = {
+            threshold: 0.1, 
+            rootMargin: "0px 0px -100px 0px" 
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                } else {
+                    entry.target.classList.remove("is-visible"); 
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+        
+        // --- SLIDER Logic for Non-Negotiable Rules (3D Carousel) ---
+        
+        let currentRule = 0;
+        const ruleSlides = document.querySelectorAll('.rule-slide');
+        const ruleDots = document.querySelectorAll('.rule-dot');
+        const totalRules = ruleSlides.length;
+
+        function updateRuleDots() {
+            ruleDots.forEach((dot, i) => {
+                dot.classList.remove('bg-white');
+                dot.classList.add('bg-violet-400');
+                if (i === currentRule) {
+                    dot.classList.add('bg-white');
+                    dot.classList.remove('bg-violet-400');
+                }
+            });
+        }
+
+        function changeRule(direction) {
+            currentRule = (currentRule + direction % totalRules + totalRules) % totalRules;
+            showRule(currentRule);
+        }
+
+        function showRule(index) {
+            // Ensure index loops correctly (0, 1, 2, 0, 1, 2...)
+            currentRule = (index % totalRules + totalRules) % totalRules;
+
+            ruleSlides.forEach((slide, i) => {
+                slide.classList.remove('front-card', 'left-rear', 'right-rear', 'rear-card');
+                slide.onclick = null; // Clear previous click handler
+
+                // Calculate the positional difference relative to the front card
+                let relativePosition = i - currentRule;
+                
+                // Adjust for wrapping around (e.g., if current is 0, rule 2 is -2 positions away, but should be seen as 1 position to the right)
+                if (relativePosition === 2) relativePosition = -1; // Rule 2 becomes left of Rule 0
+                if (relativePosition === -2) relativePosition = 1; // Rule 0 becomes right of Rule 2
+
+                if (relativePosition === 0) {
+                    // Current (Front) Card
+                    slide.classList.add('front-card');
+                    slide.onclick = () => changeRule(1); // Click front card to advance
+                } else if (relativePosition === -1) {
+                    // Left Rear Card
+                    slide.classList.add('rear-card', 'left-rear');
+                } else if (relativePosition === 1) {
+                    // Right Rear Card
+                    slide.classList.add('rear-card', 'right-rear');
+                }
+            });
+            updateRuleDots();
+        }
+
+        document.getElementById('prev-rule').addEventListener('click', () => changeRule(-1));
+        document.getElementById('next-rule').addEventListener('click', () => changeRule(1));
+
+        // Initial display
+        window.onload = function() {
+            openTab('executive');
+            showRule(currentRule);
+        };
+    </script>
+</body>
+</html>
